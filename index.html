@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denker-Quiz</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+ <body>
+    <div class="background-grid" aria-hidden="true">
+    </div>
+    <main class="quiz-card" id="start-screen">
+        <h1>   Was ist dein politisches Gestirn?  </h1>
+
+        <p>schaue in diesem quiz welchen Vordenkern in deinem Sozialismus statuen gebaut werden.</p>
+
+        <div class="quiz-options">
+            <button id="short">kurzvariante (< 1 min)</button>
+            <button id="middle">mittellang (ca. 3 min)</button>
+            <button id="long">lange Variante (ca. 5 min)</button>
+            <button id="full">alle fragen (ca. 60min)</button>
+        </div>
+    </main>   
+    <main class="quiz-card" id="quiz-screen" hidden>
+        <progress id="quiz-progress" value="0" max="3"></progress>
+        <div class="quiz-header">
+            <button id="home-button" type="button">Denker-Quiz</button>
+            <span id="question-counter">Frage 1 von 14</span>
+        </div>
+        <p class="question-instruction">wie sehr stimmst du dieser These zu?</p>
+        <h2 id="question-text"> Eine gerechte Gesellschaft sollte wirtschaftliche Ungleichheit aktiv bekämpfen </h2>
+        <div class="answer-box">                       
+                <div class="slider-column">
+
+                    <label for="answer-slider">
+                         Deine Zustimmung <br></label>
+
+                    <input
+                        type="range"
+                        id="answer-slider"
+                        min="-2"
+                        max="2"
+                        step="1"
+                        value="0">
+
+                    <div class="slider-labels">
+                        <span>-2<br>
+                            ich stimme gar nicht zu</span>
+                        <span>|</span>
+                        <span>0<br>
+                            neutral</span>
+                        <span>|</span>
+                        <span>+2<br>
+                            ich stimme voll zu</span>
+                    </div>
+                </div>    
+        </div>
+        <div class="quiz-navigation">
+
+            <button id="previous-question" type="button">
+                ← Zurück</button>
+
+            <button id="next-question" type="button">
+                Weiter →</button>
+
+        </div>
+    </main>
+
+    <main class="quiz-card" id="result-screen" hidden>
+        <h1>Dein politisches Gestirn</h1>
+        <p>Diese Denker*innen passen zu deinen Antworten:</p>
+
+        <div id="result-cards" class="flag">
+            <div id="fundament" class="thinker-portrait">
+                <p id="fundament-name"></p>
+            </div>
+            <div id="analyse" class="thinker-portrait">
+                <p id="analyse-name"></p>
+            </div>
+            <div id="taktik" class="thinker-portrait">
+                <p id="taktik-name"></p>
+            </div>
+            <div id="vision" class="thinker-portrait">
+                <p id="vision-name"></p>
+            </div>
+        </div>
+
+    <form action="https://formspree.io/f/mqpbnwjv" method="POST">
+        <label for="feedback">Hast du feedback oder verbesserungsvorschläge?</label>
+
+        <textarea
+        id="feedback"
+        name="feedback"
+        placeholder="Dein Feedback..."
+        required>
+        </textarea>
+
+        <button type="submit">Feedback senden</button>
+    </form> 
+
+       <button id="restart-button" type="button">Zurück zum Start</button>
+    </main>
+
+    <script src="csvLoader.js"></script>
+    <script src="evaluation.js"></script>
+    <script src="script.js"></script>
+</body>
+    
+</html>
