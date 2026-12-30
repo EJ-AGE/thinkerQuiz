@@ -1,7 +1,7 @@
-const csvShort = "data/denkermatrix_short.csv";
-const csvMiddle = "data/denkermatrix_middle.csv";
-const csvLong = "data/denkermatrix_long.csv";
-const csvFull = "data/denkermatrix_all.csv";
+const csvShort = "data/denkermatrix_short.CSV";
+const csvMiddle = "data/denkermatrix_middle.CSV";
+const csvLong = "data/denkermatrix_long.CSV";
+const csvFull = "data/denkermatrix_all.CSV";
 let nrThinkers;
 let nrQuestions;
 let thinkers = [];
